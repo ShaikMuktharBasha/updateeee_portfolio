@@ -3,6 +3,7 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { Sun, Moon, FileDown, Menu, X, ArrowUpRight, Command, Volume2, VolumeX } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { ScrambleText } from './ScrambleText';
+import { GooeyNav } from './GooeyNav';
 import { isSoundEnabled, toggleSound, playPop, playClick } from '../utils/sound';
 
 interface NavbarProps {
@@ -106,33 +107,33 @@ export const Navbar: React.FC<NavbarProps> = ({
           <span className="text-[#526B83] dark:text-[#38bdf8] transition-transform duration-200 group-hover:scale-125 inline-block">.</span>
         </a>
 
-        {/* Center / Desktop Links with Active Pill Highlight */}
-        <nav className="hidden md:flex items-center gap-1.5 p-1 rounded-full bg-black/[0.03] dark:bg-[#15171B]/90 border border-[#E8E8E5]/80 dark:border-[#2A2E33] backdrop-blur-md text-xs font-medium tracking-tight shadow-2xs">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.id;
-
-            return (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleLinkClick(link.href);
-                }}
-                className={`px-3.5 py-1.5 rounded-full transition-all relative ${
-                  isActive
-                    ? 'text-[#171717] dark:text-white bg-white dark:bg-[#202329] shadow-xs font-semibold'
-                    : 'text-[#737373] dark:text-[#CBD5E1] hover:text-[#171717] dark:hover:text-white'
-                }`}
-              >
-                {link.name}
-                {isActive && (
-                  <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#1e3fd8] dark:bg-[#38bdf8]" />
-                )}
-              </a>
-            );
-          })}
-        </nav>
+        {/* Center / Desktop Upper Dock with GooeyNav WebGL Liquid Pill */}
+        <div className="hidden md:flex items-center">
+          <GooeyNav
+            items={navLinks.map((link) => ({ label: link.name, href: link.href, id: link.id }))}
+            activeIndex={Math.max(
+              0,
+              navLinks.findIndex((link) => link.id === (activeSection === 'github' ? 'certifications' : activeSection))
+            )}
+            theme={darkMode ? 'dark' : 'light'}
+            color={darkMode ? '#EDEDEC' : '#171717'}
+            activeTextColor={darkMode ? '#171717' : '#FFFFFF'}
+            colors={darkMode ? ['#38bdf8', '#a5d8ff', '#EDEDEC'] : ['#1e3fd8', '#38bdf8', '#171717']}
+            size="sm"
+            frame={true}
+            particleCount={14}
+            spread={48}
+            animationTime={550}
+            timeVariance={250}
+            gooeyness={0.55}
+            wobble={0.45}
+            hoverEffect={true}
+            onChange={(_index, item) => {
+              playClick();
+              if (item.href) handleLinkClick(item.href);
+            }}
+          />
+        </div>
 
         {/* Right Action Icons: Command Palette, Resume & Theme Toggle */}
         <div className="hidden sm:flex items-center gap-2.5">

@@ -16,6 +16,7 @@ import { SectionDivider } from './components/SectionDivider';
 import { ClickShockwave } from './components/ClickShockwave';
 import { KeyboardShortcutsModal } from './components/KeyboardShortcutsModal';
 import { DeveloperTerminal } from './components/DeveloperTerminal';
+import { PageOpeningReveal } from './components/PageOpeningReveal';
 
 export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -137,6 +138,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#171717] dark:bg-[#111214] dark:text-[#EDEDEC] transition-colors duration-300">
+      {/* PixelSwap Page-Opening Reveal Overlay */}
+      <PageOpeningReveal />
+
       {/* Interactive Click Ripple Shockwave System */}
       <ClickShockwave />
 
