@@ -34,7 +34,7 @@ export const Projects: React.FC = () => {
               Selected Projects.
             </h2>
             <p className="text-sm sm:text-base text-[#737373] dark:text-[#9E9E9C] mt-2 max-w-xl">
-              An editorial selection of nine production applications, intelligent systems, and developer tools built with modern frontend and backend architectures. Click any tech badge to filter by stack.
+              An editorial selection of ten production applications, intelligent systems, and developer tools built with modern frontend and backend architectures. Click any tech badge to filter by stack.
             </p>
           </motion.div>
 

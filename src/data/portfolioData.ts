@@ -34,6 +34,23 @@ export const EDUCATION_DATA: Education = {
 
 export const PROJECTS_DATA: Project[] = [
   {
+    id: 'mailpilot',
+    title: 'MailPilot',
+    category: 'Full-Stack',
+    tagline: 'AI Email Orchestrator & Outreach Automation',
+    description: 'An AI-powered email management and automation platform designed to simplify job applications, recruiter outreach, and professional communication. Supports bulk CSV/Excel contact import, Gmail & Outlook integration, scheduled follow-ups, reply detection, and campaign analytics.',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL', 'Redis', 'Celery', 'Google Gemini API', 'OpenAI API', 'Docker'],
+    liveUrl: 'https://github.com/ShaikMuktharBasha',
+    githubUrl: 'https://github.com/ShaikMuktharBasha',
+    featured: true,
+    highlights: [
+      'AI-powered personalized email drafting, rewriting & summarization',
+      'Gmail API & Microsoft Graph API integration with scheduled follow-ups',
+      'Bulk HR contact management, reply detection & job application dashboard'
+    ],
+    previewType: 'mailpilot'
+  },
+  {
     id: 'aetherpath',
     title: 'AetherPath',
     category: 'AI & ML',

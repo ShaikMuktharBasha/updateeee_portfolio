@@ -115,7 +115,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             <span className="text-[#526B83] dark:text-[#768FA6] font-medium tracking-wide">
               {project.tagline}
             </span>
-            <span>0{index + 1}</span>
+            <span>{String(index + 1).padStart(2, '0')}</span>
           </div>
 
           {/* Title */}

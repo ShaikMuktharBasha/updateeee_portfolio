@@ -13,7 +13,9 @@ import {
   ArrowRight,
   Database,
   Cpu,
-  Layers
+  Layers,
+  Mail,
+  Send
 } from 'lucide-react';
 
 interface PreviewProps {
@@ -379,6 +381,59 @@ export const ProjectPreview: React.FC<PreviewProps> = ({ type, isHovered }) => {
           <div className="flex items-center justify-between pt-2 border-t border-[#E8E8E5]/60 dark:border-[#272A2E]/60 text-[11px] text-[#737373] dark:text-[#9E9E9C]">
             <span className="font-mono">Split-screen Markdown Sync</span>
             <span className="font-mono text-[#526B83] dark:text-[#768FA6]">Citation Validated</span>
+          </div>
+        </div>
+      );
+
+    case 'mailpilot':
+      return (
+        <div className="w-full h-full p-5 flex flex-col justify-between bg-gradient-to-br from-[#FAFAF8] to-[#EEF2F6] dark:from-[#18191C] dark:to-[#121315] border-b border-[#E8E8E5] dark:border-[#272A2E] overflow-hidden select-none">
+          {/* Header */}
+          <div className="flex items-center justify-between pb-3 border-b border-[#E8E8E5]/80 dark:border-[#272A2E]/80">
+            <div className="flex items-center gap-2">
+              <Mail className={`w-3.5 h-3.5 transition-colors duration-300 ${isHovered ? 'text-[#38bdf8]' : 'text-[#526B83]'}`} />
+              <span className="text-xs font-mono font-medium text-[#171717] dark:text-[#EDEDEC]">MailPilot // AI Orchestrator</span>
+            </div>
+            <span className={`text-[10px] font-mono px-2 py-0.5 rounded transition-all duration-300 ${
+              isHovered
+                ? 'bg-sky-100 text-sky-800 dark:bg-sky-950/70 dark:text-sky-300 border border-sky-300 dark:border-sky-700'
+                : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
+            }`}>
+              Campaign Active
+            </span>
+          </div>
+
+          {/* Outreach Pipeline Cards */}
+          <div className="my-2.5 space-y-2">
+            <div className="flex items-center justify-between p-2.5 rounded-md bg-white dark:bg-[#1E2024] border border-[#E8E8E5] dark:border-[#2A2E33] shadow-xs">
+              <div className="flex items-center gap-2.5">
+                <Send className="w-3.5 h-3.5 text-[#526B83] dark:text-[#768FA6] shrink-0" />
+                <div>
+                  <div className="text-xs font-medium text-[#171717] dark:text-[#EDEDEC]">AI Personalized Recruiter Outreach</div>
+                  <div className="text-[10px] text-[#737373] dark:text-[#9E9E9C]">Gmail &amp; Outlook Sync • 48 Queued</div>
+                </div>
+              </div>
+              <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">94% Ready</span>
+            </div>
+
+            <div className="flex items-center justify-between p-2.5 rounded-md bg-white dark:bg-[#1E2024] border border-[#526B83]/40 dark:border-[#526B83]/60 shadow-xs">
+              <div className="flex items-center gap-2.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <div>
+                  <div className="text-xs font-medium text-[#171717] dark:text-[#EDEDEC]">Reply Detection &amp; Follow-Up Engine</div>
+                  <div className="text-[10px] text-[#526B83] dark:text-[#768FA6] font-medium">12 Replies Tracked • Auto-Paused</div>
+                </div>
+              </div>
+              <span className="text-[10px] font-mono text-[#526B83] dark:text-[#768FA6]">Live</span>
+            </div>
+          </div>
+
+          {/* Footer Telemetry */}
+          <div className="flex items-center justify-between pt-2 border-t border-[#E8E8E5]/60 dark:border-[#272A2E]/60 text-[11px] text-[#737373] dark:text-[#9E9E9C]">
+            <span className="flex items-center gap-1">
+              <Sparkles className="w-3 h-3 text-[#526B83]" /> Gemini &amp; OpenAI Drafts
+            </span>
+            <span className="font-mono">Celery + Redis Queue</span>
           </div>
         </div>
       );

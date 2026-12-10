@@ -18,7 +18,8 @@ export interface Project {
     | 'gatherflow'
     | 'study-assistant'
     | 'noteshare'
-    | 'research-paper';
+    | 'research-paper'
+    | 'mailpilot';
 }
 
 export interface SkillCategory {

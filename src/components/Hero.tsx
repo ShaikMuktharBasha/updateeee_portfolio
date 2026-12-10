@@ -305,7 +305,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, darkMode = false }) =>
           {[
             { label: 'University', title: 'KL University', count: null, desc: 'B.Tech CSE (2022–2026)' },
             { label: 'Specialization', title: 'Full-Stack & Applied AI', count: null, desc: 'React, Python, Cloud, RAG' },
-            { label: 'Featured Work', title: 'Deployed Projects', count: 9, desc: 'Live Web & Streamlit apps' },
+            { label: 'Featured Work', title: 'Deployed Projects', count: 10, desc: 'Live Web & AI apps' },
             { label: 'Credentials', title: 'Industry Certifications', count: 4, desc: 'Azure, AWS, MongoDB, IBM' }
           ].map((item, i) => (
             <motion.div
