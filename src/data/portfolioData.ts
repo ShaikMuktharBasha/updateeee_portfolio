@@ -40,7 +40,7 @@ export const PROJECTS_DATA: Project[] = [
     tagline: 'AI Email Orchestrator & Outreach Automation',
     description: 'An AI-powered email management and automation platform designed to simplify job applications, recruiter outreach, and professional communication. Supports bulk CSV/Excel contact import, Gmail & Outlook integration, scheduled follow-ups, reply detection, and campaign analytics.',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL', 'Redis', 'Celery', 'Google Gemini API', 'OpenAI API', 'Docker'],
-    liveUrl: 'https://github.com/ShaikMuktharBasha',
+    liveUrl: 'https://mailpilot-automation.onrender.com/',
     githubUrl: 'https://github.com/ShaikMuktharBasha',
     featured: true,
     highlights: [
