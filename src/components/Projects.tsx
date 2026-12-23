@@ -2,11 +2,14 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PROJECTS_DATA } from '../data/portfolioData';
 import { ProjectCard } from './ProjectCard';
+import { ProjectDetailModal } from './ProjectDetailModal';
+import { Project } from '../types';
 import { Sparkles, X } from 'lucide-react';
 
 export const Projects: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [selectedTech, setSelectedTech] = useState<string | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const categories = ['All', 'AI & ML', 'Full-Stack', 'Systems & Tools'];
 
@@ -104,7 +107,7 @@ export const Projects: React.FC = () => {
         </AnimatePresence>
 
         {/* Two-Column Editorial Project Grid with Smooth Reorder Layout */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
               <ProjectCard
@@ -113,10 +116,18 @@ export const Projects: React.FC = () => {
                 index={index}
                 selectedTech={selectedTech}
                 onSelectTech={(tech) => setSelectedTech(prev => prev === tech ? null : tech)}
+                onOpenDetail={(proj) => setSelectedProject(proj)}
               />
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* Project Detail Modal */}
+        <ProjectDetailModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+          onSelectTech={(tech) => setSelectedTech(tech)}
+        />
 
         {/* Bottom Note */}
         <div className="mt-14 pt-8 border-t border-[#E8E8E5] dark:border-[#272A2E] flex flex-col sm:flex-row items-center justify-between text-xs text-[#737373] dark:text-[#9E9E9C] gap-3">
