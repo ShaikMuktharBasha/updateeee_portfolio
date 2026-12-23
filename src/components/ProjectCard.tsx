@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ExternalLink, ChevronRight } from 'lucide-react';
+import { ExternalLink, ArrowUpRight, ChevronRight } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { Project } from '../types';
-import { ProjectPreview } from './ProjectPreviews';
 
 interface ProjectCardProps {
   project: Project;
@@ -16,9 +15,10 @@ interface ProjectCardProps {
 export const ProjectCard: React.FC<ProjectCardProps> = ({ 
   project, 
   index, 
+  selectedTech,
+  onSelectTech,
   onOpenDetail,
 }) => {
-  const [isHovered, setIsHovered] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   // 3D Perspective Tilt on Project Cards
@@ -26,8 +26,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 220, damping: 25 });
   const springY = useSpring(y, { stiffness: 220, damping: 25 });
-  const rotateX = useTransform(springY, [-0.5, 0.5], ['5deg', '-5deg']);
-  const rotateY = useTransform(springX, [-0.5, 0.5], ['-5deg', '5deg']);
+  const rotateX = useTransform(springY, [-0.5, 0.5], ['4deg', '-4deg']);
+  const rotateY = useTransform(springX, [-0.5, 0.5], ['-4deg', '4deg']);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -39,10 +39,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   };
 
   const handleMouseLeave = () => {
-    setIsHovered(false);
     x.set(0);
     y.set(0);
   };
+
+  const visibleTechs = project.technologies.slice(0, 5);
+  const extraTechCount = Math.max(0, project.technologies.length - 5);
 
   return (
     <div className="[perspective:1000px] h-full flex flex-col">
@@ -50,9 +52,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         initial={{ opacity: 0, y: 30, scale: 0.98 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.55, delay: (index % 2) * 0.1, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.55, delay: (index % 2) * 0.08, ease: [0.16, 1, 0.3, 1] }}
         onMouseMove={handleMouseMove}
-        onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={handleMouseLeave}
         onClick={() => onOpenDetail?.(project)}
         style={{
@@ -60,7 +61,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           rotateY,
           transformStyle: 'preserve-3d',
         }}
-        className="group relative flex flex-col flex-1 rounded-xl bg-white dark:bg-[#18191C] border border-[#E8E8E5] dark:border-[#272A2E] overflow-hidden transition-all duration-300 hover:border-[#526B83]/50 hover:shadow-xl cursor-pointer"
+        className="group relative flex flex-col flex-1 rounded-xl bg-white dark:bg-[#18191C] border border-[#E8E8E5] dark:border-[#272A2E] overflow-hidden transition-all duration-300 hover:border-[#526B83]/50 hover:shadow-xl cursor-pointer p-5 sm:p-6 justify-between"
       >
         {/* Interactive Cursor Spotlight Radial Glow */}
         <div
@@ -96,35 +97,77 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </defs>
         </svg>
 
-        {/* Compact Visual Thumbnail */}
-        <div className="relative h-36 sm:h-40 w-full bg-[#FAFAF8] dark:bg-[#131416] overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.01]">
-          <ProjectPreview type={project.previewType} isHovered={isHovered} />
-
-          {/* Category Pill Tag */}
-          <div className="absolute top-3 right-3 z-10">
-            <span className="text-[10px] font-mono tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-white/95 dark:bg-[#1B1D20]/95 backdrop-blur-xs text-[#526B83] dark:text-[#768FA6] border border-[#E8E8E5] dark:border-[#2C3036] shadow-2xs">
+        {/* Top Header: Category Pill & Index */}
+        <div>
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <span className="text-[10px] font-mono tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-[#FAFAF8] dark:bg-[#1E2024] text-[#526B83] dark:text-[#768FA6] border border-[#E8E8E5] dark:border-[#2C3036]">
               {project.category}
             </span>
+            <span className="text-[11px] font-mono text-[#737373] dark:text-[#9E9E9C]">
+              {String(index + 1).padStart(2, '0')}
+            </span>
           </div>
+
+          {/* Tagline */}
+          <span className="text-[11px] font-mono text-[#526B83] dark:text-[#768FA6] font-medium tracking-wide block mb-1">
+            {project.tagline}
+          </span>
+
+          {/* Title */}
+          <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[#171717] dark:text-[#EDEDEC] mb-2 flex items-center justify-between">
+            <span>{project.title}</span>
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              aria-label={`Open ${project.title} live project`}
+              className="opacity-0 group-hover:opacity-100 transition-opacity text-[#526B83] dark:text-[#768FA6] p-1 hover:scale-110 transform"
+            >
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </h3>
+
+          {/* Project Description Sentences */}
+          <p className="text-xs sm:text-sm text-[#737373] dark:text-[#9E9E9C] leading-relaxed mb-4 font-normal line-clamp-3">
+            {project.description}
+          </p>
         </div>
 
-        {/* Minimal Card Body */}
-        <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between gap-3">
-          <div>
-            <div className="flex items-center justify-between text-[11px] font-mono text-[#737373] dark:text-[#9E9E9C] mb-1">
-              <span className="text-[#526B83] dark:text-[#768FA6] font-medium tracking-wide truncate pr-2">
-                {project.tagline}
-              </span>
-              <span className="shrink-0">{String(index + 1).padStart(2, '0')}</span>
-            </div>
+        {/* Bottom Section: Tech Pills + Click to Know More + Direct Links */}
+        <div className="pt-3.5 border-t border-[#E8E8E5] dark:border-[#272A2E]">
+          <div className="flex flex-wrap items-center gap-1.5 mb-3.5">
+            {visibleTechs.map((tech) => {
+              const isTechActive = selectedTech === tech;
 
-            <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[#171717] dark:text-[#EDEDEC]">
-              {project.title}
-            </h3>
+              return (
+                <button
+                  key={tech}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectTech?.(tech);
+                  }}
+                  className={`text-[10px] font-mono px-2 py-0.5 rounded-md transition-all cursor-pointer shadow-2xs hover:scale-105 active:scale-95 ${
+                    isTechActive
+                      ? 'bg-[#1e3fd8] text-white dark:bg-[#38bdf8] dark:text-[#0b132b] font-semibold ring-2 ring-offset-1 ring-[#1e3fd8]/40 dark:ring-[#38bdf8]/50'
+                      : 'bg-[#FAFAF8] dark:bg-[#1E2024] text-[#737373] dark:text-[#9E9E9C] border border-[#E8E8E5] dark:border-[#2A2E33] hover:border-[#526B83]/70 hover:text-[#171717] dark:hover:text-[#EDEDEC] hover:bg-white dark:hover:bg-[#25282D]'
+                  }`}
+                  title={isTechActive ? `Remove ${tech} filter` : `Filter by ${tech}`}
+                >
+                  {tech}
+                </button>
+              );
+            })}
+            {extraTechCount > 0 && (
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md text-[#737373] dark:text-[#9E9E9C] bg-[#FAFAF8] dark:bg-[#1E2024] border border-[#E8E8E5] dark:border-[#2A2E33]">
+                +{extraTechCount}
+              </span>
+            )}
           </div>
 
-          {/* Bottom Row: Click to Know More + Direct Links */}
-          <div className="pt-3 border-t border-[#E8E8E5] dark:border-[#272A2E] flex items-center justify-between gap-2">
+          {/* Action Row */}
+          <div className="flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={(e) => {
