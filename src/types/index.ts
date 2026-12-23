@@ -19,7 +19,9 @@ export interface Project {
     | 'study-assistant'
     | 'noteshare'
     | 'research-paper'
-    | 'mailpilot';
+    | 'mailpilot'
+    | 'datamedic'
+    | 'spamshield';
 }
 
 export interface SkillCategory {

@@ -51,6 +51,40 @@ export const PROJECTS_DATA: Project[] = [
     previewType: 'mailpilot'
   },
   {
+    id: 'datamedic',
+    title: 'DataMedic',
+    category: 'AI & ML',
+    tagline: 'ML-Powered Data Quality & Anomaly Detection',
+    description: 'Developed a data quality platform using Isolation Forest and Local Outlier Factor for unsupervised anomaly detection. Implements automated data profiling, missing value detection, duplicate identification, and intelligent data cleaning with an interactive health scoring dashboard and downloadable quality reports.',
+    technologies: ['Python', 'Scikit-learn', 'Pandas', 'FastAPI', 'React', 'TypeScript', 'Tailwind CSS'],
+    liveUrl: 'https://datamedic-mu.vercel.app/',
+    githubUrl: 'https://github.com/ShaikMuktharBasha/DataMedic',
+    featured: true,
+    highlights: [
+      'Isolation Forest & Local Outlier Factor unsupervised anomaly detection',
+      'Automated data profiling, missing value & duplicate identification',
+      'Interactive dataset health scoring, anomaly visualization & downloadable reports'
+    ],
+    previewType: 'datamedic'
+  },
+  {
+    id: 'spamshield',
+    title: 'SpamShield',
+    category: 'AI & ML',
+    tagline: 'ML-Powered Email Spam Detection',
+    description: 'Developed an email spam classification system using TF-IDF, Multinomial Naive Bayes, and Logistic Regression. Evaluates model performance with accuracy, precision, recall, F1-score, and confusion matrix, integrated via REST APIs with an interactive dashboard for real-time and batch email analysis.',
+    technologies: ['Python', 'Scikit-learn', 'NLP', 'FastAPI', 'React', 'TypeScript', 'Tailwind CSS'],
+    liveUrl: 'https://spam-shield-chi.vercel.app/',
+    githubUrl: 'https://github.com/ShaikMuktharBasha/SpamShield',
+    featured: true,
+    highlights: [
+      'TF-IDF vectorization with Multinomial Naive Bayes & Logistic Regression',
+      'Evaluated using accuracy, precision, recall, F1-score & confusion matrix',
+      'Real-time spam detection, batch email analysis & probability visualization'
+    ],
+    previewType: 'spamshield'
+  },
+  {
     id: 'aetherpath',
     title: 'AetherPath',
     category: 'AI & ML',
